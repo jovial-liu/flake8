@@ -173,6 +173,15 @@ just pass the :class:`argparse.Namespace`. In other words, your
     def parse_options(options):
         pass
 
+
+Use ``parse_options`` for custom conversion or validation that should apply to
+both command-line and configuration-file values. Flake8 parses configuration
+files separately from :mod:`argparse`, so configuration values do not invoke
+custom ``action`` handlers. Also, ``comma_separated_list`` and
+``normalize_paths`` replace a custom ``type`` callable on the command line
+with Flake8's own normalizer. By the time ``parse_options`` runs, the
+configured value and any command-line override have been combined.
+
 .. substitutions
 .. |OptionManager| replace:: :class:`~flake8.options.manager.OptionManager`
 .. |Option| replace:: :class:`~flake8.options.manager.Option`
